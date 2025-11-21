@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Assistant - Soluciones Empresariales Inteligentes</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js" defer></script>
+  <script src="https://files.bpcontent.cloud/2025/11/18/01/20250118_011824_DRX4Q61K.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .icon-wrapper {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .chat-button {
+            transition: all 0.3s ease;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .hero-section {
+            min-height: 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .features-section {
+            padding: 60px 20px;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-button {
+            background: #667eea;
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-button:hover:not(:disabled) {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .floating-chat-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: floatPulse 3s ease-in-out infinite;
+        }
+
+        .floating-chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        @keyframes floatPulse {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .feature-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, margin-top 0.4s ease;
+        }
+
+        .feature-details.expanded {
+            max-height: 500px;
+            margin-top: 16px;
+        }
+
+        .expand-button {
+            margin-top: 12px;
+            padding: 8px 16px;
+            background: #f3f4f6;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4b5563;
+            transition: all 0.3s;
+        }
+
+        .expand-button:hover {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .expand-button.expanded {
+            background: #667eea;
+            color: white;
+        }
+
+        .expand-button.expanded:hover {
+            background: #5568d3;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+
+  <script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js" defer></script>
+<script src="https://files.bpcontent.cloud/2025/11/18/01/20251118013640-DRX4Q61K.js" defer></script>
+
+ </head>
+ <body>
+  <div class="min-h-full flex flex-col"><!-- Hero Section -->
+   <section class="hero-section gradient-bg text-white px-6 py-16">
+    <div class="max-w-4xl mx-auto text-center">
+     <div class="mb-8"><!-- Logo SVG - 3 Rombos Entrelazados -->
+      <div class="flex justify-center mb-6">
+       <svg width="120" height="80" viewbox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><!-- Rombo Azul Claro --> <path d="M30 40 L50 20 L70 40 L50 60 Z" fill="#4AB3FF" opacity="0.9" /> <!-- Rombo Azul Medio (superpuesto) --> <path d="M50 40 L70 20 L90 40 L70 60 Z" fill="#1F75D9" opacity="0.95" /> <!-- Rombo Azul Oscuro --> <path d="M70 40 L90 20 L110 40 L90 60 Z" fill="#0D2B66" />
+       </svg>
+      </div>
+      <h1 id="main-title" class="text-5xl md:text-6xl font-bold mb-4">Business Assistant</h1>
+      <p id="subtitle" class="text-2xl md:text-3xl font-light mb-8 text-white text-opacity-90">Soluciones empresariales inteligentes</p>
+     </div><button id="cta-button" class="chat-button bg-white text-purple-600 px-8 py-4 rounded-full text-lg font-semibold shadow-xl hover:bg-opacity-95"> Consultar Ahora </button>
+     <div class="mt-12 flex justify-center items-center space-x-2 pulse-animation">
+      <div class="w-3 h-3 bg-white rounded-full"></div>
+      <div class="w-3 h-3 bg-white rounded-full"></div>
+      <div class="w-3 h-3 bg-white rounded-full"></div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section class="bg-white py-16 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+     <h2 id="about-title" class="text-4xl font-bold text-gray-800 mb-6">¿Quiénes Somos?</h2>
+     <p id="about-text" class="text-lg text-gray-600 leading-relaxed">Somos una empresa dedicada a ofrecer soluciones prácticas y accesibles para negocios de todos los tamaños. A través de nuestro servicio y chatbot inteligente, ayudamos a las empresas a diagnosticar problemas, elegir soluciones viables y conectarse con profesionales especializados en Asesoría Legal, Marketing y Ventas, Finanzas, Logística y Recursos Humanos. Nuestro propósito es mejorar la toma de decisiones, optimizar procesos y aumentar la eficiencia operativa de nuestros clientes.</p>
+    </div>
+   </section><!-- Features Section -->
+   <section class="features-section bg-gray-50">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Áreas de Especialización</h2>
+      <p class="text-lg text-gray-600">Diagnóstico rápido y soluciones prácticas en todas las áreas de tu negocio</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Feature 1: Legal -->
+      <div class="feature-card bg-white rounded-2xl p-6 shadow-lg">
+       <div class="icon-wrapper bg-blue-100 text-blue-600">
+        ⚖️
+       </div>
+       <h3 id="feature1-title" class="text-xl font-bold text-gray-800 mb-3">Asesoría Legal Empresarial</h3>
+       <p class="text-gray-600">Orientación en contratos, cumplimiento normativo y gestión de riesgos legales</p>
+       <div class="feature-details" id="details-1">
+        <div class="bg-blue-50 p-4 rounded-lg">
+         <ul class="text-sm text-gray-700 space-y-2">
+          <li>✓ Redacción y revisión de contratos comerciales</li>
+          <li>✓ Asesoría en derecho laboral y contratación</li>
+          <li>✓ Protección de propiedad intelectual</li>
+          <li>✓ Resolución de conflictos y mediación</li>
+          <li>✓ Cumplimiento de normativas y regulaciones</li>
+         </ul>
+        </div>
+       </div><button class="expand-button" onclick="toggleDetails('details-1', this)">Ver más</button>
+      </div><!-- Feature 2: Marketing -->
+      <div class="feature-card bg-white rounded-2xl p-6 shadow-lg">
+       <div class="icon-wrapper bg-green-100 text-green-600">
+        📈
+       </div>
+       <h3 id="feature2-title" class="text-xl font-bold text-gray-800 mb-3">Marketing y Ventas</h3>
+       <p class="text-gray-600">Estrategias de crecimiento, captación de clientes y optimización de conversiones</p>
+       <div class="feature-details" id="details-2">
+        <div class="bg-green-50 p-4 rounded-lg">
+         <ul class="text-sm text-gray-700 space-y-2">
+          <li>✓ Estrategias de marketing digital y redes sociales</li>
+          <li>✓ Análisis de mercado y competencia</li>
+          <li>✓ Optimización de embudos de venta</li>
+          <li>✓ Campañas publicitarias efectivas</li>
+          <li>✓ Branding y posicionamiento de marca</li>
+         </ul>
+        </div>
+       </div><button class="expand-button" onclick="toggleDetails('details-2', this)">Ver más</button>
+      </div><!-- Feature 3: Finance -->
+      <div class="feature-card bg-white rounded-2xl p-6 shadow-lg">
+       <div class="icon-wrapper bg-yellow-100 text-yellow-600">
+        💰
+       </div>
+       <h3 id="feature3-title" class="text-xl font-bold text-gray-800 mb-3">Finanzas y Contabilidad</h3>
+       <p class="text-gray-600">Gestión financiera, flujo de caja y planificación presupuestaria</p>
+       <div class="feature-details" id="details-3">
+        <div class="bg-yellow-50 p-4 rounded-lg">
+         <ul class="text-sm text-gray-700 space-y-2">
+          <li>✓ Análisis de estados financieros</li>
+          <li>✓ Planificación y control presupuestario</li>
+          <li>✓ Optimización de flujo de caja</li>
+          <li>✓ Asesoría fiscal y tributaria</li>
+          <li>✓ Evaluación de inversiones y rentabilidad</li>
+         </ul>
+        </div>
+       </div><button class="expand-button" onclick="toggleDetails('details-3', this)">Ver más</button>
+      </div><!-- Feature 4: Logistics -->
+      <div class="feature-card bg-white rounded-2xl p-6 shadow-lg">
+       <div class="icon-wrapper bg-purple-100 text-purple-600">
+        🚚
+       </div>
+       <h3 id="feature4-title" class="text-xl font-bold text-gray-800 mb-3">Logística y Operaciones</h3>
+       <p class="text-gray-600">Optimización de procesos, cadena de suministro y eficiencia operativa</p>
+       <div class="feature-details" id="details-4">
+        <div class="bg-purple-50 p-4 rounded-lg">
+         <ul class="text-sm text-gray-700 space-y-2">
+          <li>✓ Optimización de cadena de suministro</li>
+          <li>✓ Gestión de inventarios y almacenes</li>
+          <li>✓ Reducción de costos operativos</li>
+          <li>✓ Mejora de procesos y productividad</li>
+          <li>✓ Estrategias de distribución eficiente</li>
+         </ul>
+        </div>
+       </div><button class="expand-button" onclick="toggleDetails('details-4', this)">Ver más</button>
+      </div><!-- Feature 5: HR -->
+      <div class="feature-card bg-white rounded-2xl p-6 shadow-lg">
+       <div class="icon-wrapper bg-red-100 text-red-600">
+        👥
+       </div>
+       <h3 id="feature5-title" class="text-xl font-bold text-gray-800 mb-3">Recursos Humanos</h3>
+       <p class="text-gray-600">Gestión de talento, cultura organizacional y desarrollo del equipo</p>
+       <div class="feature-details" id="details-5">
+        <div class="bg-red-50 p-4 rounded-lg">
+         <ul class="text-sm text-gray-700 space-y-2">
+          <li>✓ Reclutamiento y selección de personal</li>
+          <li>✓ Evaluación de desempeño y capacitación</li>
+          <li>✓ Desarrollo de cultura organizacional</li>
+          <li>✓ Gestión de nómina y beneficios</li>
+          <li>✓ Resolución de conflictos laborales</li>
+         </ul>
+        </div>
+       </div><button class="expand-button" onclick="toggleDetails('details-5', this)">Ver más</button>
+      </div><!-- Feature 6: How it works -->
+      <div class="feature-card bg-gradient-to-br from-purple-600 to-blue-600 rounded-2xl p-6 shadow-lg text-white">
+       <div class="icon-wrapper bg-white bg-opacity-20">
+        ✨
+       </div>
+       <h3 class="text-xl font-bold mb-3">¿Cómo Funciona?</h3>
+       <p class="text-white text-opacity-90">1. Describe tu problema<br>
+        2. Recibe análisis IA<br>
+        3. Obtén soluciones prácticas</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Testimonials Section -->
+   <section class="py-16 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 id="testimonials-title" class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Casos de Éxito</h2>
+      <p class="text-lg text-gray-600">Lo que nuestros clientes dicen sobre nosotros</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="testimonial-card">
+       <div class="text-yellow-500 text-2xl mb-3">
+        ⭐⭐⭐⭐⭐
+       </div>
+       <p class="text-gray-700 mb-4">"Nos ayudaron a resolver un problema legal en menos de 24 horas. El servicio es excepcional."</p>
+       <p class="font-semibold text-gray-800">Mar���a González</p>
+       <p class="text-sm text-gray-500">CEO, TechStart</p>
+      </div>
+      <div class="testimonial-card">
+       <div class="text-yellow-500 text-2xl mb-3">
+        ⭐⭐⭐⭐⭐
+       </div>
+       <p class="text-gray-700 mb-4">"El soporte técnico solucionó fallas en la red que afectaban nuestras ventas. Excelente trabajo."</p>
+       <p class="font-semibold text-gray-800">Carlos Ramírez</p>
+       <p class="text-sm text-gray-500">Gerente, ComercioPlus</p>
+      </div>
+      <div class="testimonial-card">
+       <div class="text-yellow-500 text-2xl mb-3">
+        ⭐⭐⭐⭐⭐
+       </div>
+       <p class="text-gray-700 mb-4">"La asesoría en marketing aumentó nuestras conversiones un 40%. Totalmente recomendado."</p>
+       <p class="font-semibold text-gray-800">Ana Martínez</p>
+       <p class="text-sm text-gray-500">Directora, Innovate Co.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Form Section -->
+   <section class="py-16 px-6 bg-gray-50">
+    <div class="max-w-2xl mx-auto">
+     <div class="text-center mb-10">
+      <h2 id="form-title" class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Contáctanos</h2>
+      <p id="form-subtitle" class="text-lg text-gray-600">Déjanos tus datos y te contactaremos pronto</p>
+     </div>
+     <form id="contact-form" class="bg-white rounded-2xl shadow-xl p-8">
+      <div class="mb-6"><label for="nombre" class="block text-gray-700 font-semibold mb-2">Nombre Completo *</label> <input type="text" id="nombre" name="nombre" required class="form-input" placeholder="Juan Pérez">
+      </div>
+      <div class="mb-6"><label for="empresa" class="block text-gray-700 font-semibold mb-2">Empresa</label> <input type="text" id="empresa" name="empresa" class="form-input" placeholder="Mi Empresa S.A. (opcional)">
+      </div>
+      <div class="mb-6"><label for="email" class="block text-gray-700 font-semibold mb-2">Correo Electrónico *</label> <input type="email" id="email" name="email" required class="form-input" placeholder="correo@ejemplo.com">
+      </div>
+     
+      <button type="submit" id="submit-button" class="submit-button w-full"> Enviar Consulta </button>
+     </form>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-gray-800 text-white py-12 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8"><!-- Contact Info -->
+      <div>
+       <h3 class="text-xl font-bold mb-4">Contacto</h3>
+       <div class="space-y-3">
+        <p class="flex items-center"><span class="mr-2">📱</span> <a id="footer-whatsapp" href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">+1234567890</a></p>
+        <p class="flex items-center"><span class="mr-2">✉️</span> <a id="footer-email" href="mailto:contacto@businessassistant.com" class="hover:text-blue-400">contacto@businessassistant.com</a></p>
+       </div>
+      </div><!-- Social Media -->
+      <div>
+       <h3 class="text-xl font-bold mb-4">Síguenos</h3>
+       <div class="flex space-x-4"><a href="#" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook"> <span>📘</span> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram"> <span>📷</span> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="social-icon" title="Telegram"> <span>✈️</span> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn"> <span>💼</span> </a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-gray-700 pt-6 text-center">
+      <p id="footer-text" class="text-sm">© 2025 Business Assistant. Soluciones empresariales inteligentes.</p>
+     </div>
+    </div>
+   </footer><!-- Floating Chat Button -->
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "Business Assistant",
+            subtitle: "Soluciones empresariales inteligentes",
+            cta_button: "💬 Consultar Ahora",
+            about_title: "¿Quiénes Somos?",
+            about_text: "Somos una empresa dedicada a ofrecer soluciones prácticas y accesibles para negocios de todos los tamaños. A través de nuestro servicio y chatbot inteligente, ayudamos a las empresas a diagnosticar problemas, elegir soluciones viables y conectarse con profesionales especializados en Asesoría Legal, Marketing y Ventas, Finanzas, Logística y Recursos Humanos. Nuestro propósito es mejorar la toma de decisiones, optimizar procesos y aumentar la eficiencia operativa de nuestros clientes.",
+            feature1_title: "Asesoría Legal Empresarial",
+            feature2_title: "Marketing y Ventas",
+            feature3_title: "Finanzas y Contabilidad",
+            feature4_title: "Logística y Operaciones",
+            feature5_title: "Recursos Humanos",
+            form_title: "Contáctanos",
+            form_subtitle: "Déjanos tus datos y te contactaremos pronto",
+            testimonials_title: "Casos de Éxito",
+            footer_text: "© 2025 Business Assistant. Soluciones empresariales inteligentes.",
+            whatsapp_number: "+1234567890",
+            email_contact: "contacto@businessassistant.com",
+            background_color: "#1F75D9",
+            card_color: "#FFFFFF",
+            text_color: "#2B2B2B",
+            primary_action_color: "#1F75D9",
+            secondary_action_color: "#0D2B66",
+            font_family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+            font_size: 16
+        };
+
+        let allContacts = [];
+
+        const dataHandler = {
+            onDataChanged(data) {
+                allContacts = data;
+            }
+        };
+
+        async function onConfigChange(config) {
+            const mainTitle = document.getElementById('main-title');
+            const subtitle = document.getElementById('subtitle');
+            const ctaButton = document.getElementById('cta-button');
+            const aboutTitle = document.getElementById('about-title');
+            const aboutText = document.getElementById('about-text');
+            const feature1 = document.getElementById('feature1-title');
+            const feature2 = document.getElementById('feature2-title');
+            const feature3 = document.getElementById('feature3-title');
+            const feature4 = document.getElementById('feature4-title');
+            const feature5 = document.getElementById('feature5-title');
+            const formTitle = document.getElementById('form-title');
+            const formSubtitle = document.getElementById('form-subtitle');
+            const testimonialsTitle = document.getElementById('testimonials-title');
+            const footerText = document.getElementById('footer-text');
+            const footerWhatsapp = document.getElementById('footer-whatsapp');
+            const footerEmail = document.getElementById('footer-email');
+
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif';
+            const baseSize = config.font_size || defaultConfig.font_size;
+
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            mainTitle.textContent = config.main_title || defaultConfig.main_title;
+            mainTitle.style.fontSize = `${baseSize * 3}px`;
+            mainTitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+            subtitle.style.fontSize = `${baseSize * 1.5}px`;
+            subtitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            ctaButton.textContent = config.cta_button || defaultConfig.cta_button;
+            ctaButton.style.fontSize = `${baseSize * 1.125}px`;
+            ctaButton.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            ctaButton.style.backgroundColor = config.card_color || defaultConfig.card_color;
+            ctaButton.style.color = config.primary_action_color || defaultConfig.primary_action_color;
+
+            aboutTitle.textContent = config.about_title || defaultConfig.about_title;
+            aboutTitle.style.fontSize = `${baseSize * 2}px`;
+            aboutTitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            aboutText.textContent = config.about_text || defaultConfig.about_text;
+            aboutText.style.fontSize = `${baseSize * 1.125}px`;
+            aboutText.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            feature1.textContent = config.feature1_title || defaultConfig.feature1_title;
+            feature1.style.fontSize = `${baseSize * 1.25}px`;
+            feature1.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            feature2.textContent = config.feature2_title || defaultConfig.feature2_title;
+            feature2.style.fontSize = `${baseSize * 1.25}px`;
+            feature2.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            feature3.textContent = config.feature3_title || defaultConfig.feature3_title;
+            feature3.style.fontSize = `${baseSize * 1.25}px`;
+            feature3.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            feature4.textContent = config.feature4_title || defaultConfig.feature4_title;
+            feature4.style.fontSize = `${baseSize * 1.25}px`;
+            feature4.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            feature5.textContent = config.feature5_title || defaultConfig.feature5_title;
+            feature5.style.fontSize = `${baseSize * 1.25}px`;
+            feature5.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            formTitle.textContent = config.form_title || defaultConfig.form_title;
+            formTitle.style.fontSize = `${baseSize * 2}px`;
+            formTitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            formSubtitle.textContent = config.form_subtitle || defaultConfig.form_subtitle;
+            formSubtitle.style.fontSize = `${baseSize * 1.125}px`;
+            formSubtitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            testimonialsTitle.textContent = config.testimonials_title || defaultConfig.testimonials_title;
+            testimonialsTitle.style.fontSize = `${baseSize * 2}px`;
+            testimonialsTitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            footerText.textContent = config.footer_text || defaultConfig.footer_text;
+            footerText.style.fontSize = `${baseSize * 0.875}px`;
+            footerText.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            const whatsappNum = config.whatsapp_number || defaultConfig.whatsapp_number;
+            footerWhatsapp.textContent = whatsappNum;
+            footerWhatsapp.href = `https://wa.me/${whatsappNum.replace(/[^0-9]/g, '')}`;
+
+            const emailAddr = config.email_contact || defaultConfig.email_contact;
+            footerEmail.textContent = emailAddr;
+            footerEmail.href = `mailto:${emailAddr}`;
+
+            const heroSection = document.querySelector('.hero-section');
+            heroSection.style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color} 0%, ${config.secondary_action_color || defaultConfig.secondary_action_color} 100%)`;
+
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                if (!card.classList.contains('bg-gradient-to-br')) {
+                    card.style.backgroundColor = config.card_color || defaultConfig.card_color;
+                }
+            });
+
+            const submitButton = document.querySelector('.submit-button');
+            submitButton.style.backgroundColor = config.primary_action_color || defaultConfig.primary_action_color;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.card_color || defaultConfig.card_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ card_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ secondary_action_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || defaultConfig.font_family,
+                    set: (value) => {
+                        if (window.elementSdk) {
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || defaultConfig.font_size,
+                    set: (value) => {
+                        if (window.elementSdk) {
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["main_title", config.main_title || defaultConfig.main_title],
+                ["subtitle", config.subtitle || defaultConfig.subtitle],
+                ["cta_button", config.cta_button || defaultConfig.cta_button],
+                ["about_title", config.about_title || defaultConfig.about_title],
+                ["about_text", config.about_text || defaultConfig.about_text],
+                ["feature1_title", config.feature1_title || defaultConfig.feature1_title],
+                ["feature2_title", config.feature2_title || defaultConfig.feature2_title],
+                ["feature3_title", config.feature3_title || defaultConfig.feature3_title],
+                ["feature4_title", config.feature4_title || defaultConfig.feature4_title],
+                ["feature5_title", config.feature5_title || defaultConfig.feature5_title],
+                ["form_title", config.form_title || defaultConfig.form_title],
+                ["form_subtitle", config.form_subtitle || defaultConfig.form_subtitle],
+                ["testimonials_title", config.testimonials_title || defaultConfig.testimonials_title],
+                ["footer_text", config.footer_text || defaultConfig.footer_text],
+                ["whatsapp_number", config.whatsapp_number || defaultConfig.whatsapp_number],
+                ["email_contact", config.email_contact || defaultConfig.email_contact]
+            ]);
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            if (isError) {
+                toast.style.background = '#ef4444';
+            }
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function toggleDetails(detailsId, button) {
+            const details = document.getElementById(detailsId);
+            const isExpanded = details.classList.contains('expanded');
+            
+            if (isExpanded) {
+                details.classList.remove('expanded');
+                button.classList.remove('expanded');
+                button.textContent = 'Ver más';
+            } else {
+                details.classList.add('expanded');
+                button.classList.add('expanded');
+                button.textContent = 'Ver menos';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+            }
+
+            if (window.dataSdk) {
+                const initResult = await window.dataSdk.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error("Error inicializando Data SDK");
+                }
+            }
+
+            const ctaButton = document.getElementById('cta-button');
+            ctaButton.addEventListener('click', () => {
+                const contactForm = document.getElementById('contact-form');
+                contactForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            const floatingChat = document.getElementById('floating-chat');
+            floatingChat.addEventListener('click', () => {
+                if (window.botpressWebChat) {
+                    window.botpressWebChat.open();
+                }
+            });
+
+            const contactForm = document.getElementById('contact-form');
+            const submitButton = document.getElementById('submit-button');
+
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                if (allContacts.length >= 999) {
+                    showToast('Límite de 999 contactos alcanzado. Por favor contacta al administrador.', true);
+                    return;
+                }
+
+                submitButton.disabled = true;
+                submitButton.textContent = 'Enviando...';
+
+                const formData = {
+                    id: Date.now().toString(),
+                    nombre: document.getElementById('nombre').value,
+                    empresa: document.getElementById('empresa').value || 'No especificada',
+                    email: document.getElementById('email').value,
+                    problema: document.getElementById('problema').value,
+                    fecha: new Date().toISOString()
+                };
+
+                if (window.dataSdk) {
+                    const result = await window.dataSdk.create(formData);
+                    
+                    if (result.isOk) {
+                        showToast('¡Mensaje enviado con éxito! Te contactaremos pronto.');
+                        contactForm.reset();
+                    } else {
+                        showToast('Error al enviar el mensaje. Por favor intenta nuevamente.', true);
+                    }
+                } else {
+                    showToast('¡Mensaje enviado con éxito! Te contactaremos pronto.');
+                    contactForm.reset();
+                }
+
+                submitButton.disabled = false;
+                submitButton.textContent = 'Enviar Consulta';
+            });
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a042fb55741f516',t:'MTc2MzQzNDQ5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+
+  <!-- Aquí va todo tu contenido -->
+  <form id="mi-formulario">
+    <input type="text" name="nombre" required>
+    <input type="email" name="email" required>
+    <button type="submit">Enviar</button>
+  </form>
+
+
+
+
+<script>
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const data = {
+        nombre: document.getElementById("nombre").value,
+        empresa: document.getElementById("empresa").value,
+        email: document.getElementById("email").value
+    };
+
+    fetch("https://script.google.com/macros/s/AKfycbwv5ksWgKwOE9t08hTyAYhaHskjHuLY5ktxH8HNAJo9UYbtwdltUYZlZFfugd8Mw1_-/exec", {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" }
+    });
+
+    alert("Formulario enviado 🎉");
+    document.getElementById("contact-form").reset();
+});
+</script>
+
+
+ </body>
+</html>
